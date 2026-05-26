@@ -71,6 +71,8 @@ class UserController extends Controller
 
     DB::table('tasks')->where('user_id', $id)->delete();
 
+    DB::table('books')->where('user_id', $id)->delete();
+
     DB::table('users')->where('id', $id)->delete();
  
     return back();
@@ -94,13 +96,5 @@ class UserController extends Controller
 
         return redirect()->route('users.all')->with('message', 'user adicionado com sucesso!');
  
-    }
-
-    
- 
-
-
-
-
- 
+    } 
 }

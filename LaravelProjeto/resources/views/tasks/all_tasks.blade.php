@@ -13,38 +13,42 @@
       <th scope="col">Status</th>
       <th scope="col">Data Conclusao</th>
       <th>Nome do User</th>
-  
+
     </tr>
   </thead>
 
   <tbody>
-    
-    @foreach ($tasks as $tasks)
+
+    @foreach ($tasks as $task)
     <tr>
-      <th scope="row">{{$tasks->id}}</th>
-      <td>{{$tasks->name}}</td>
-      <td>{{$tasks->description}}</td>
-     
-      
-      <td> 
-        
-     {{--@if ($tasks->status == 1)
+      <th scope="row">{{$task->id}}</th>
+      <td>{{$task->name}}</td>
+      <td>{{$task->description}}</td>
+
+
+      <td>
+
+        {{--@if ($task->status == 1)
         concluido
         @else
         em execucao
         @endif--}}
 
-        {{$tasks->status == 1 ? 'concluido': 'execucao'}}
+        {{$task->status == 1 ? 'concluido': 'execucao'}}
 
       </td>
-      <td>{{$tasks->due_at}}</td>
-      <td>{{$tasks->username}}</td>
+      <td>{{$task->due_at}}</td>
+      <td>{{$task->username}}</td>
 
-       <td><a href="{{ route('tasks.view', $tasks->id )}}" class="btn btn-info">Ver</a></td>
-      <td><a href="{{ route('tasks.delete', $tasks->id) }}" class="btn btn-danger">Apagar</a></td>
-      </tr>
-      @endforeach
-    
+      <td><a href="{{ route('tasks.view', $task->id )}}" class="btn btn-info">Ver</a></td>
+      <td>
+        <a href="{{ route('tasks.delete', $task->id) }}" class="btn btn-danger">
+          Apagar
+        </a>
+      </td>
+    </tr>
+    @endforeach
+
   </tbody>
 </table>
 

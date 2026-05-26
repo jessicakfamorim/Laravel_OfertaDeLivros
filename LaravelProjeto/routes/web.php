@@ -61,6 +61,15 @@ Route::get('/add_books', [BookController::class, 'addBooks'])->name('books.add')
 
 Route::post('/add_books', [BookController::class, 'storeBooks'])->name('books.store');
 
+Route::get('/view_book/{id}', [BookController::class, 'view'])->name('books.view');
+
+Route::get('/edit_book/{id}', [BookController::class, 'edit'])->name('books.edit');
+
+Route::get('/delete_book/{id}', [BookController::class, 'deleteBook'])->name('books.delete');
+
+Route::post('/update_book/{id}', [BookController::class, 'update'])->name('books.update');
+
+
 //Route de erro
 Route::fallback([UtilController::class, 'fallbackFunction']);
  

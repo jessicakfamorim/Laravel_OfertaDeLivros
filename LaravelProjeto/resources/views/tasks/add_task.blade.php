@@ -16,7 +16,7 @@
             <label for="exampleInputEmail1" class="form-label"></label>
             <label for="pet-select">Escolha um utilizador:</label>
 
-            <select name="pets" id="pet-select">
+            <select name="user_id" id="user-select">
                 <option value="">--Please choose an option--</option>
                 @foreach ($users as $user)
                     <option value="{{$user->id}}">{{$user->name}}</option>
